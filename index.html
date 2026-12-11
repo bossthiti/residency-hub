@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Residency Hub</title>
+<meta name="theme-color" content="#b88a22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Residency">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE clinical, calm, quick to use between cases
+   IDEA a ward clipboard: one header strip, ruled cards, coloured duty flags
+   PICTURE the working app itself — today's duty card, month grid, note template
+   COLOUR pure white ground, gold dominant (deep antique gold for legible text), warm red kept only for duty & urgent
+   TYPE Plex Sans Condensed titles, Plex Sans body; LAYOUT one column on phone with bottom tabs, two columns ≥900px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11100c);--card:light-dark(#fff,#1a1812);--ink:light-dark(#1f1a10,#f2ecdc);--mut:light-dark(#6e6550,#a89f88);--line:light-dark(#ece3cc,#332e22);--pri:light-dark(#a57c1b,#d9b45a);--on:light-dark(#fff,#1a1406);--soft:light-dark(#faf4e3,#2a2416);--acc:light-dark(#b8412c,#f08a6c);--accs:light-dark(#fbece6,#3a1f17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+[hidden]{display:none!important}
+a{color:var(--pri)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(100deg,light-dark(#b88a22,#3a2f14),light-dark(#d4a93f,#5a4718));color:light-dark(#fff,#f6e7bd);padding:max(14px,env(safe-area-inset-top)) max(4vw,16px) 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:22px}
+.top .sub{font-size:14px;opacity:.85}
+.sync{border:0;color:inherit;min-height:32px;margin-left:auto;font-size:13px;padding:4px 10px;border-radius:99px;background:rgb(255 255 255/.2);white-space:nowrap}
+.sync.warn{background:var(--acc);color:#fff}
+nav.tabs{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;font-size:12px;color:var(--mut);text-decoration:none;min-height:56px}
+nav.tabs a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--pri);font-weight:600}
+@media(min-width:900px){body{padding-bottom:24px}nav.tabs{position:static;display:flex;gap:4px;background:none;border:0;padding:0;margin-left:8px}nav.tabs a{flex-direction:row;color:inherit;opacity:.75;min-height:40px;padding:8px 12px;font-size:15px;border-radius:8px}nav.tabs a.on{opacity:1;background:rgb(255 255 255/.2);color:inherit}.top{flex-wrap:nowrap}}
+main{max-width:1180px;margin:0 auto;padding:18px max(4vw,14px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card+.card{margin-top:14px}
+.card h2{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h2 .more{margin-left:auto;font:500 14px "IBM Plex Sans",sans-serif}
+h4{margin:14px 0 6px;font-size:13px;color:var(--mut);font-weight:600}
+.empty{color:var(--mut);font-size:15px;margin:6px 0}
+.hint{color:var(--mut);font-size:13px;margin:6px 0}
+.btn,.pri,.ghost{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.pri{background:var(--pri);border-color:var(--pri);color:var(--on)}
+.ghost{background:none}
+.danger{color:var(--acc)}
+.pri:disabled,.btn:disabled{opacity:.55;cursor:wait}
+.link{background:none;border:0;color:var(--pri);padding:6px 4px;min-height:36px;font-weight:500}
+input,select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+textarea{resize:vertical;line-height:1.5}
+label{display:block;font-size:14px;font-weight:500;color:var(--mut)}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-weight:400}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chip{flex:none;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;white-space:nowrap}
+.chip.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.quick button{min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px}
+.quick b{font-size:22px;line-height:1;color:var(--pri);font-weight:500}
+@media(max-width:420px){.quick button{font-size:12.5px}}
+.cols{display:grid;gap:14px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.cols .card+.card{margin-top:14px}}
+</style>
+
+<header class="top">
+  <div><h1>Residency Hub</h1><div class="sub" id="hdate"></div></div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</a>
+    <a href="#notes" data-v="notes"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg>Notes</a>
+    <a href="#calendar" data-v="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+    <a href="#tasks" data-v="tasks"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M4 20l2 2 3-3M12 7h8M12 14h8M12 21h8"/></svg>Tasks</a>
+    <a href="#setup" data-v="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Setup</a>
+  </nav>
+  <button class="sync" id="sync" data-act="sync">Loading…</button>
+</header>
+
+<main>
+
+<style>
+.duty-card{border-radius:14px;padding:18px;background:var(--soft);display:flex;flex-direction:column;gap:2px;margin-bottom:14px;border-left:6px solid var(--pri)}
+.duty-card b{font:600 clamp(24px,5vw,32px)/1.1 "IBM Plex Sans Condensed",sans-serif}
+.duty-card.on{background:var(--accs);border-left-color:var(--acc)}
+.duty-card.on b{color:var(--acc)}
+.ev{display:grid;grid-template-columns:6px auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;min-height:52px}
+.ev:first-child{border-top:0}
+.ev>i{align-self:stretch;border-radius:3px}
+.ev .t{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mut);white-space:nowrap}
+.ev small{display:block;color:var(--mut);font-size:13px}
+.ev .g{font-size:12px;color:var(--pri)}
+.task{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0}
+.task:first-child{border-top:0}
+.ck{flex:none;width:28px;height:28px;margin:8px;border-radius:8px;border:2px solid var(--pri);background:none;padding:0;position:relative}
+.done .ck{background:var(--pri)}
+.done .ck::after{content:"";position:absolute;left:8px;top:3px;width:7px;height:13px;border:solid var(--on);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.tt{flex:1;background:none;border:0;text-align:left;padding:6px 0;min-height:44px}
+.tt b{font-weight:500;display:block}
+.tt em{color:var(--acc);font-style:normal;font-weight:700}
+.tt small{color:var(--mut);font-size:13px}
+.tt small.od{color:var(--acc)}
+.done .tt b{text-decoration:line-through;color:var(--mut)}
+.rl{display:block;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.rl:first-child{border-top:0}
+.rl small{display:block;color:var(--mut);font-size:13px}
+</style>
+<section class="view" id="v-today" hidden>
+  <div class="quick">
+    <button data-act="capture"><b>✎</b>Quick capture</button>
+    <button data-act="new-note"><b>+</b>New topic note</button>
+    <button data-act="add-duty"><b>◷</b>Add duty</button>
+    <button data-act="add-task"><b>✓</b>Add task</button>
+  </div>
+  <div class="cols">
+    <div>
+      <div class="duty-card" id="tduty"></div>
+      <div class="card"><h2>Schedule <a class="more" href="#calendar">Calendar</a></h2><div id="tsched"></div></div>
+      <div class="card"><h2>Due &amp; overdue <a class="more" href="#tasks">All tasks</a></h2><div id="ttasks"></div></div>
+    </div>
+    <div>
+      <div class="card"><h2>Continue studying <a class="more" href="#notes">All notes</a></h2><div id="trecent"></div></div>
+      <div class="card" id="twaitc" hidden><h2>Waiting to be arranged</h2><div id="twait"></div></div>
+      <div class="card"><h2>To read</h2><div id="tread"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ntools{display:flex;gap:8px;margin-bottom:10px}
+.ntools input{flex:1}
+.nlist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.ncard{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.ncard b{font:600 19px/1.2 "IBM Plex Sans Condensed",sans-serif}
+.ntop{font-size:13px;color:var(--pri);font-weight:600}
+.bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri)}
+.meta{font-size:13px;color:var(--mut)}
+</style>
+<section class="view" id="v-notes" hidden>
+  <div class="ntools"><input type="search" id="nq" placeholder="Search notes" aria-label="Search notes"><button class="pri" data-act="new-note">+ New</button></div>
+  <div class="chips" id="ntopics"></div>
+  <div class="nlist" id="nlist"></div>
+</section>
+
+<style>
+.ebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ebar .st{font-size:13px;color:var(--mut);margin-right:auto}
+#etitle{font:600 clamp(24px,5vw,34px)/1.15 "IBM Plex Sans Condensed",sans-serif;border:0;background:none;padding:4px 0;border-bottom:2px solid var(--line);border-radius:0}
+#etitle:focus{border-bottom-color:var(--pri);outline:0}
+.dump{background:var(--soft);border-radius:14px;padding:14px;margin:14px 0}
+.dump h3{font-size:17px;margin-bottom:6px}
+.dump .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sec{border-top:1px solid var(--line);padding:12px 0}
+.sec label{color:var(--ink);font:600 17px "IBM Plex Sans Condensed",sans-serif;margin-bottom:6px}
+.sec textarea{background:var(--card);min-height:52px}
+.sec.x label{color:var(--acc)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ph{margin:0;display:flex;flex-direction:column;gap:6px}
+.ph button.im{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph input{font-size:14px;min-height:38px;padding:6px 8px}
+.ph .link{align-self:flex-start;font-size:13px}
+.upl{display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:10px;aspect-ratio:4/3;color:var(--pri);font-weight:500;cursor:pointer;text-align:center;padding:8px}
+.upl input{display:none}
+.ref{display:flex;gap:6px;align-items:flex-start;border-top:1px solid var(--line);padding:6px 0}
+.ref .tt{padding:8px 0}
+.refadd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;margin-top:10px}
+@media(max-width:600px){.refadd{grid-template-columns:1fr}}
+.gd{font-size:14px;color:var(--mut)}
+</style>
+<section class="view" id="v-note" hidden>
+  <div class="ebar">
+    <button class="ghost" data-act="back">← Notes</button>
+    <span class="st" id="esave"></span>
+    <button class="pri" id="bexp" data-act="export">Save to Google Docs</button>
+  </div>
+  <div class="card">
+    <input id="etitle" placeholder="Topic title, e.g. Acute appendicitis" aria-label="Title">
+    <label style="margin-top:12px">Topic<select id="etopic"></select></label>
+    <p class="gd" id="egd"></p>
+    <div class="dump">
+      <h3>Rough notes</h3>
+      <textarea id="eraw" rows="4" placeholder="Dump what you heard on rounds, in the OR or from a lecture. Fragments are fine."></textarea>
+      <p class="hint" id="ewait"></p>
+    </div>
+    <div id="esecs"></div>
+  </div>
+  <div class="card"><h2>Photos</h2><div class="photos" id="ephotos"></div><p class="hint" id="phint"></p></div>
+  <div class="card"><h2>References &amp; further reading</h2><div id="erefs"></div>
+    <div class="refadd"><input id="rt" placeholder="Citation or title (e.g. Sabiston ch. 50)"><input id="ru" placeholder="Link (optional)" inputmode="url"><button class="btn" data-act="ref-add">Add</button></div>
+  </div>
+  <p style="text-align:right"><button class="ghost danger" data-act="del-note">Delete this note</button></p>
+</section>
+
+<style>
+.cbar{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.cbar h2{font-size:24px;margin-right:auto}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk span{font-size:12px;color:var(--mut);text-align:center;padding:4px 0}
+.day{aspect-ratio:1/1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px;font-variant-numeric:tabular-nums}
+@media(min-width:900px){.day{aspect-ratio:auto;height:78px}}
+.day.out{opacity:.4}
+.day.tdy span{background:var(--pri);color:var(--on);border-radius:99px;padding:0 7px}
+.day.sel{outline:2px solid var(--pri);outline-offset:-2px}
+.day.duty{background:var(--accs);border-color:var(--acc)}
+.day i{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.day i b{width:7px;height:7px;border-radius:50%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:-1px}
+</style>
+<section class="view" id="v-calendar" hidden>
+  <div class="cols">
+    <div class="card">
+      <div class="cbar"><h2 id="cmonth"></h2><button class="ghost" data-act="cal-prev" aria-label="Previous month">‹</button><button class="ghost" data-act="cal-today">Today</button><button class="ghost" data-act="cal-next" aria-label="Next month">›</button></div>
+      <div class="wk"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="grid" id="cgrid"></div>
+      <div class="legend" id="clegend"></div>
+    </div>
+    <div>
+      <div class="card"><h2 id="cdaytitle"></h2><div id="cday"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="pri" data-act="add-duty">+ Duty</button><button class="btn" data-act="add-event">+ Other event</button></div></div>
+      <div class="card"><h2>Next 14 days</h2><div id="cup"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tadd{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+@media(max-width:700px){.tadd{grid-template-columns:1fr 1fr}.tadd input[name=title]{grid-column:1/-1}.tadd .pri{grid-column:1/-1}}
+.tadd .ckl{grid-column:1/-1}
+.ckl{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:400;min-height:40px}
+.ckl input{width:22px;height:22px;min-height:0;margin:0}
+</style>
+<section class="view" id="v-tasks" hidden>
+  <div class="card">
+    <form class="tadd" id="tform">
+      <input name="title" placeholder="New task, e.g. Prepare case for M&amp;M" required aria-label="Task">
+      <input type="date" name="due" aria-label="Due date">
+      <select name="cat" id="tcat" aria-label="Category"></select>
+      <button class="pri">Add</button>
+      <label class="ckl"><input type="checkbox" name="pri"> High priority</label>
+    </form>
+  </div>
+  <div class="chips" style="margin-top:14px" id="tfil"></div>
+  <div class="card" id="tlist"></div>
+</section>
+
+<style>
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px 44px;gap:6px;align-items:center;margin-bottom:6px}
+.srow button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.tchip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:99px;padding:0 4px 0 12px;margin:0 6px 8px 0;background:var(--card);font-size:14px}
+.tchip button{border:0;background:none;width:34px;height:34px;color:var(--mut);font-size:18px}
+.addrow{display:flex;gap:8px;margin-top:6px}
+.stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.stat b{font-weight:600}
+</style>
+<section class="view" id="v-setup" hidden>
+  <div class="cols">
+    <div>
+      <div class="card"><h2>Note template sections</h2><p class="hint">Every topic note uses these sections, in this order. Rename, reorder or add your own.</p><div id="ssecs"></div>
+        <div class="addrow"><input id="snew" placeholder="New section, e.g. Landmark trials"><button class="btn" data-act="sec-add">Add</button></div></div>
+      <div class="card"><h2>Topics</h2><div id="stopics"></div>
+        <div class="addrow"><input id="tnew" placeholder="New topic, e.g. Transplant"><button class="btn" data-act="topic-add">Add</button></div></div>
+    </div>
+    <div>
+      <div class="card"><h2>Google account</h2><div class="stat" id="sstat"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="pri" data-act="sync">Connect / sync now</button><button class="ghost" data-act="signout">Sign out</button></div>
+        <label style="margin-top:14px">Google OAuth Client ID<input id="cid" placeholder="xxxxxxxx.apps.googleusercontent.com" autocomplete="off"></label>
+        <p class="hint">Paste once on each device (or put it in index.html so you never have to).</p>
+        <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:500">One-time Google setup (about 15 minutes)</summary>
+        <ol style="padding-left:20px;font-size:15px">
+          <li>Go to <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> and create a project called “Residency Hub”.</li>
+          <li>In <b>APIs &amp; Services → Library</b>, enable <b>Google Drive API</b> and <b>Google Calendar API</b>.</li>
+          <li>Open <b>Google Auth Platform</b> (OAuth consent screen): choose <b>External</b>, give the app name and your email. Under <b>Audience</b>, add your own Gmail as a <b>test user</b>.</li>
+          <li>Under <b>Clients</b>, create a client of type <b>Web application</b>. In <b>Authorized JavaScript origins</b> add <code id="origin"></code><button class="link" data-act="copy-origin">Copy</button></li>
+          <li>Copy the <b>Client ID</b>, paste it above, then tap <b>Connect</b>. When Google warns the app isn’t verified, choose <b>Continue</b> — it’s your own app.</li>
+        </ol></details></div>
+      <div class="card"><h2>Arrange with Claude</h2><p class="hint">Rough notes wait in your notes. When you have a moment, open Claude (with Google Drive connected) and say:</p><p><b id="phrase">Arrange my Residency Hub notes</b> <button class="link" data-act="copy-phrase">Copy</button></p><p class="hint">Claude reads your notes file in Drive, sorts your own words into the template (adding nothing), and leaves the result in your Residency Hub folder. The app picks it up on the next sync.</p></div>
+      <div class="card"><h2>Backup &amp; import</h2><p class="hint">Copy everything as text, or paste data copied from the old Claude version of this app.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="copy-data">Copy all data</button><button class="btn" data-act="import">Import data</button></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#sheet{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.45);display:flex;align-items:flex-end;justify-content:center}
+.sbox{background:var(--card);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#sheet{align-items:center}.sbox{border-radius:18px}}
+.shead{display:flex;align-items:center;margin-bottom:10px}
+.shead h3{font-size:22px;margin-right:auto}
+.sbox form{display:grid;gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sbox .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.sbox img.big{width:100%;border-radius:10px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:60;max-width:92vw;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}
+</style>
+<div id="sheet" hidden><div class="sbox" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="shead"><h3 id="stitle"></h3><button class="ghost" data-act="close-sheet" aria-label="Close">✕</button></div><div id="sbody"></div></div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="app.js"></script>
+</body>
+</html>
