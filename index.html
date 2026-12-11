@@ -153,7 +153,7 @@ label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-wei
 <style>
 .ebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .ebar .st{font-size:13px;color:var(--mut);margin-right:auto}
-#etitle{font:600 clamp(24px,5vw,34px)/1.15 "IBM Plex Sans Condensed",sans-serif;border:0;background:none;padding:4px 0;border-bottom:2px solid var(--line);border-radius:0}
+#etitle{resize:none;overflow:hidden;min-height:0;font:600 clamp(24px,5vw,34px)/1.15 "IBM Plex Sans Condensed",sans-serif;border:0;background:none;padding:4px 0;border-bottom:2px solid var(--line);border-radius:0}
 #etitle:focus{border-bottom-color:var(--pri);outline:0}
 .dump{background:var(--soft);border-radius:14px;padding:14px;margin:14px 0}
 .dump h3{font-size:17px;margin-bottom:6px}
@@ -162,6 +162,32 @@ label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-wei
 .sec label{color:var(--ink);font:600 17px "IBM Plex Sans Condensed",sans-serif;margin-bottom:6px}
 .sec textarea{background:var(--card);min-height:52px}
 .sec.x label{color:var(--acc)}
+.rtb{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;background:var(--card);border-bottom:1px solid var(--line);scrollbar-width:none}
+.rtb button,.rimg{flex:none;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:14px;display:inline-flex;align-items:center;cursor:pointer;color:var(--ink);font-weight:500}
+.rimg{color:var(--pri)}.rimg input{display:none}
+.rich{min-height:260px;padding:14px 2px;outline:0;font-size:16.5px;line-height:1.6;overflow-wrap:anywhere}
+.rich:empty::before{content:attr(data-ph);color:var(--mut)}
+.rich p{margin:4px 0}
+.rich ul,.rich ol{margin:2px 0;padding-left:26px}
+.rich ul{list-style:"–  "}
+.rich li{margin:2px 0}
+.rich mark{color:inherit;padding:0 2px;border-radius:3px}
+.pal{position:sticky;top:57px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0 10px;background:var(--card);border-bottom:1px solid var(--line)}
+.pl{font-size:13px;color:var(--mut);margin:0 2px 0 6px}.pl:first-child{margin-left:0}
+.sw{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:17px;padding:0;cursor:pointer}
+.sw.hl{border:2px solid var(--line)}.sw.clr{width:auto;border-radius:9px;padding:0 12px;font-size:14px;font-weight:500;color:var(--ink)}
+#bpal .dot{width:14px;height:14px;border-radius:50%;margin-right:6px;background:conic-gradient(#d23f3f,#e07b1f,#c99a20,#2f9a5a,#2f6fd6,#8a4fc9,#d23f3f)}
+.tc-red{color:light-dark(#c8322b,#ff7b6e)}.tc-orange{color:light-dark(#c4620e,#ffab5c)}.tc-gold{color:light-dark(#9a7414,#e6c15f)}.tc-green{color:light-dark(#1f7e48,#6fd39a)}.tc-blue{color:light-dark(#1f5fc4,#7fb0ff)}.tc-purple{color:light-dark(#7a3fbf,#c39bff)}
+.hl-y,.rich mark{background:light-dark(#fbe7a1,#5c4a14)}.hl-g{background:light-dark(#cdeed6,#1d4a2d)}.hl-b{background:light-dark(#d4e4fb,#1c3557)}.hl-p{background:light-dark(#f9d6e4,#4f2236)}
+.rich h2{display:block;font-size:24px;margin:22px 0 10px;padding:8px 12px;border-left:5px solid var(--pri);background:linear-gradient(90deg,var(--soft),transparent);border-radius:6px}
+.rich h3{font-size:19px;margin:16px 0 4px;color:light-dark(#8a6512,#e6c15f)}
+.rich li::marker{color:var(--pri);font-weight:700}
+.rich b{font-weight:650}
+
+.rich img{display:block;max-width:100%;height:auto;border-radius:8px;margin:10px 0;background:var(--soft);min-height:60px}
+#etpl summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#etpl summary::-webkit-details-marker{display:none}
+#etpl summary h2::before{content:"▸ ";color:var(--pri)}#etpl[open] summary h2::before{content:"▾ "}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .ph{margin:0;display:flex;flex-direction:column;gap:6px}
 .ph button.im{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
@@ -183,16 +209,32 @@ label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-wei
     <button class="pri" id="bexp" data-act="export">Save to Google Docs</button>
   </div>
   <div class="card">
-    <input id="etitle" placeholder="Topic title, e.g. Acute appendicitis" aria-label="Title">
+    <textarea id="etitle" rows="1" placeholder="Topic title, e.g. Esophageal diverticulum + Paraesophageal hernia" aria-label="Title"></textarea>
     <label style="margin-top:12px">Topic<select id="etopic"></select></label>
     <p class="gd" id="egd"></p>
+  </div>
+  <div class="card">
+    <h2>Full notes</h2>
+    <div class="rtb" role="toolbar" aria-label="Formatting">
+      <button type="button" data-fmt="h2">Heading</button><button type="button" data-fmt="h3">Subheading</button><button type="button" data-fmt="p">Text</button><button type="button" data-fmt="bold"><b>B</b></button><button type="button" data-fmt="pal" aria-expanded="false" id="bpal"><span class="dot"></span>Color</button><button type="button" data-fmt="ul">– List</button><button type="button" data-fmt="outdent" aria-label="Outdent">⇤</button><button type="button" data-fmt="indent" aria-label="Indent">⇥</button><label class="rimg">+ Photo<input type="file" id="bimg" accept="image/*" multiple></label>
+    </div>
+    <div class="pal" id="pal" hidden>
+      <span class="pl">Text</span><button type="button" data-tc="red" class="sw tc-red" aria-label="Red text">A</button><button type="button" data-tc="orange" class="sw tc-orange" aria-label="Orange text">A</button><button type="button" data-tc="gold" class="sw tc-gold" aria-label="Gold text">A</button><button type="button" data-tc="green" class="sw tc-green" aria-label="Green text">A</button><button type="button" data-tc="blue" class="sw tc-blue" aria-label="Blue text">A</button><button type="button" data-tc="purple" class="sw tc-purple" aria-label="Purple text">A</button>
+      <span class="pl">Highlight</span><button type="button" data-hl="y" class="sw hl hl-y" aria-label="Yellow highlight"></button><button type="button" data-hl="g" class="sw hl hl-g" aria-label="Green highlight"></button><button type="button" data-hl="b" class="sw hl hl-b" aria-label="Blue highlight"></button><button type="button" data-hl="p" class="sw hl hl-p" aria-label="Pink highlight"></button>
+      <button type="button" data-clr="1" class="sw clr">Clear</button>
+    </div>
+    <div id="ebody" class="rich" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Full notes" data-ph="Write the whole topic here — headings, nested bullets, photos. Type “- ” to start a list, Tab / Shift-Tab to indent."></div>
+    <p class="hint">Paste photos straight in, or tap + Photo. Mixed Thai and English is fine.</p>
+  </div>
+  <details class="card" id="etpl">
+    <summary><h2 style="display:inline">Template summary</h2> <span class="hint" id="etplh"></span></summary>
     <div class="dump">
       <h3>Rough notes</h3>
       <textarea id="eraw" rows="4" placeholder="Dump what you heard on rounds, in the OR or from a lecture. Fragments are fine."></textarea>
       <p class="hint" id="ewait"></p>
     </div>
     <div id="esecs"></div>
-  </div>
+  </details>
   <div class="card"><h2>Photos</h2><div class="photos" id="ephotos"></div><p class="hint" id="phint"></p></div>
   <div class="card"><h2>References &amp; further reading</h2><div id="erefs"></div>
     <div class="refadd"><input id="rt" placeholder="Citation or title (e.g. Sabiston ch. 50)"><input id="ru" placeholder="Link (optional)" inputmode="url"><button class="btn" data-act="ref-add">Add</button></div>
