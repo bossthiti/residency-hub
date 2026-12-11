@@ -66,12 +66,11 @@ label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-wei
 .chip.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
 .quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}
 @media(max-width:700px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.quick button{background:linear-gradient(160deg,color-mix(in srgb,var(--t) 18%,var(--card)),var(--card))!important;border-color:color-mix(in srgb,var(--t) 35%,var(--line))!important}
-.quick b{color:var(--t)!important}
-h2.hc::before{content:"";flex:none;width:6px;height:22px;border-radius:3px;background:var(--t)}
-.card[style*="--t"]{border-top:3px solid color-mix(in srgb,var(--t) 70%,transparent)}
+.ico{width:24px;height:24px;fill:none;stroke:var(--pri);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h2.hc::before{content:"";flex:none;width:4px;height:20px;border-radius:2px;background:var(--pri)}
 .quick button{min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px}
 .quick b{font-size:22px;line-height:1;color:var(--pri);font-weight:500}
+.quick .ico{width:22px;height:22px}
 @media(max-width:420px){.quick button{font-size:12.5px}}
 .cols{display:grid;gap:14px}
 @media(min-width:900px){.cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.cols .card+.card{margin-top:14px}}
@@ -119,12 +118,12 @@ h2.hc::before{content:"";flex:none;width:6px;height:22px;border-radius:3px;backg
 </style>
 <section class="view" id="v-today" hidden>
   <div class="quick">
-    <button data-act="capture" style="--t:#c99a20"><b>✎</b>Quick capture</button>
-    <button data-act="new-note" style="--t:#2f6fd6"><b>+</b>New topic note</button>
-    <button data-act="add-duty" style="--t:#d2453a"><b>◷</b>Add duty</button>
-    <button data-act="add-task" style="--t:#2f9a5a"><b>✓</b>Add task</button>
-    <button data-act="add-case" style="--t:#8a4fc9"><b>✂</b>Log a case</button>
-    <button data-go="review" style="--t:#1f9aa0"><b>↻</b>Review <span id="qrev"></span></button>
+    <button data-act="capture"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Quick capture</button>
+    <button data-act="new-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M12 10v6M9 13h6"/></svg>New topic note</button>
+    <button data-act="add-duty"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Add duty</button>
+    <button data-act="add-task"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg>Add task</button>
+    <button data-act="add-case"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 3h6v4H9zM8 12h8M8 16h5"/></svg>Log a case</button>
+    <button data-go="review"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><span>Review <span id="qrev"></span></span></button>
   </div>
   <div class="cols">
     <div>
@@ -147,12 +146,10 @@ h2.hc::before{content:"";flex:none;width:6px;height:22px;border-radius:3px;backg
 .ntools{display:flex;gap:8px;margin-bottom:10px}
 .ntools input{flex:1}
 .nlist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.ncard{border-left:6px solid var(--t,var(--pri))!important;background:linear-gradient(120deg,color-mix(in srgb,var(--t,var(--pri)) 9%,var(--card)),var(--card) 60%)!important;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.ncard{border-left:4px solid var(--t,var(--pri))!important;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:120px}
 .ncard b{font:600 19px/1.2 "IBM Plex Sans Condensed",sans-serif}
-.ntop{font-size:13px;color:color-mix(in srgb,var(--t,var(--pri)) 85%,var(--ink));font-weight:600}
-.bar i{background:var(--t,var(--pri))!important}
-.chip[style*="--t"].on{background:var(--t);border-color:var(--t);color:#fff}
-.chip[style*="--t"]{border-color:color-mix(in srgb,var(--t) 40%,var(--line))}
+.ntop{font-size:13px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:6px}
+.ntop::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t,var(--pri))}
 .bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--pri)}
 .meta{font-size:13px;color:var(--mut)}
@@ -267,7 +264,6 @@ h2.hc::before{content:"";flex:none;width:6px;height:22px;border-radius:3px;backg
 .day.out{opacity:.4}
 .day.tdy span{background:var(--pri);color:var(--on);border-radius:99px;padding:0 7px}
 .day.sel{outline:2px solid var(--pri);outline-offset:-2px}
-.day.has{background:color-mix(in srgb,var(--t) 14%,var(--card));border-color:color-mix(in srgb,var(--t) 40%,var(--line))}
 .day.duty{background:var(--accs);border-color:var(--acc)}
 .day i{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
 .day i b{width:7px;height:7px;border-radius:50%}
@@ -349,32 +345,35 @@ h2.hc::before{content:"";flex:none;width:6px;height:22px;border-radius:3px;backg
 
 <style>
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
-.tile{display:flex;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:16px;border:1px solid color-mix(in srgb,var(--t) 30%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--t) 16%,var(--card)),var(--card));text-decoration:none;color:var(--ink);min-height:92px}
-.tile i{flex:none;width:50px;height:50px;border-radius:14px;background:var(--t);color:#fff;display:grid;place-items:center;font:600 24px/1 "IBM Plex Sans",sans-serif;font-style:normal}
+.tile{display:flex;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);min-height:88px}
+.tile i{flex:none;width:48px;height:48px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
 .tile b{display:block;font:600 19px "IBM Plex Sans Condensed",sans-serif}.tile small{color:var(--mut);font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
-.stat1{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--t) 13%,var(--card));border:1px solid color-mix(in srgb,var(--t) 28%,var(--line))}
-.stat1 b{display:block;font:600 30px/1.1 "IBM Plex Sans Condensed",sans-serif;color:var(--t);font-variant-numeric:tabular-nums}.stat1 span{font-size:13px;color:var(--mut)}
+.stat1{border-radius:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line)}
+.stat1 b{display:block;font:600 30px/1.1 "IBM Plex Sans Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat1:first-child b{color:var(--pri)}.stat1 span{font-size:13px;color:var(--mut)}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.prow:first-child{border-top:0}
 .pbar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft);display:flex;overflow:hidden}.pbar i{display:block;height:100%}
 .crow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;min-height:56px}.crow:first-child{border-top:0}
 .crow b{font-weight:600}.crow small{display:block;color:var(--mut);font-size:13px}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--t) 16%,var(--card));color:color-mix(in srgb,var(--t) 80%,var(--ink));margin-right:4px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mut);margin-right:4px;white-space:nowrap}
+.tag.em{background:var(--accs);color:var(--acc)}
 .cd{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.cd:first-child{border-top:0}
-.cd .n{border-radius:12px;background:var(--t);color:#fff;text-align:center;padding:6px 0;line-height:1.1}.cd .n b{display:block;font:600 24px "IBM Plex Sans Condensed",sans-serif}.cd .n span{font-size:11px}
+.cd .n{border-radius:12px;background:var(--soft);color:var(--pri);text-align:center;padding:6px 0;line-height:1.1}.cd .n b{display:block;font:600 24px "IBM Plex Sans Condensed",sans-serif}.cd .n span{font-size:11px}
 .hbars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;height:170px;margin-top:10px}
 .hbars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mut)}
-.hbars i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--acc);min-height:2px}.hbars i.lo{background:#2f9a5a}.hbars i.mid{background:#d07a1c}
-.rvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#1f9aa0 12%,var(--card));font-size:14px}
+.hbars i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--pri);min-height:2px}
+.rvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}
 .rvbar .btn{min-height:38px}
 </style>
 <section class="view" id="v-more" hidden>
   <div class="tiles">
-    <a class="tile" href="#cases" style="--t:#8a4fc9"><i>✂</i><span><b>Case log</b><small id="mcases">Your OR logbook, counted by procedure and role</small></span></a>
-    <a class="tile" href="#review" style="--t:#1f9aa0"><i>↻</i><span><b>Review</b><small id="mrev">Spaced review of your topic notes</small></span></a>
-    <a class="tile" href="#dates" style="--t:#c4620e"><i>⏳</i><span><b>Countdowns</b><small>Exams, abstract deadlines, conferences</small></span></a>
-    <a class="tile" href="#hours" style="--t:#d2453a"><i>◷</i><span><b>On-call hours</b><small>Worked out from your duty days</small></span></a>
-    <a class="tile" href="#setup" style="--t:#7d8a93"><i>⚙</i><span><b>Setup</b><small>Template, topics, Google account</small></span></a>
+    <a class="tile" href="#cases" style="--t:#8a4fc9"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 3h6v4H9zM8 12h8M8 16h5"/></svg></i><span><b>Case log</b><small id="mcases">Your OR logbook, counted by procedure and role</small></span></a>
+    <a class="tile" href="#research"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg></i><span><b>Research</b><small id="mres">Projects, abstracts and presentations by stage</small></span></a>
+    <a class="tile" href="#review" style="--t:#1f9aa0"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></i><span><b>Review</b><small id="mrev">Spaced review of your topic notes</small></span></a>
+    <a class="tile" href="#dates" style="--t:#c4620e"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i><span><b>Countdowns</b><small>Exams, abstract deadlines, conferences</small></span></a>
+    <a class="tile" href="#hours" style="--t:#d2453a"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><span><b>On-call hours</b><small>Worked out from your duty days</small></span></a>
+    <a class="tile" href="#setup" style="--t:#7d8a93"><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></i><span><b>Setup</b><small>Template, topics, Google account</small></span></a>
   </div>
 </section>
 
@@ -404,8 +403,22 @@ h2.hc::before{content:"";flex:none;width:6px;height:22px;border-radius:3px;backg
   <div class="ebar"><a class="ghost btn" href="#more">← More</a></div>
   <div class="stats" id="hstats"></div>
   <div class="card" style="--t:#d2453a"><h2 class="hc">Last 8 weeks</h2><div class="hbars" id="hbars"></div>
-    <p class="hint">Counted from the <b>Duty / on-call</b> events in your calendar (overnight duty counts until its end time). Bars turn orange near your limit and red above it.</p>
-    <label style="max-width:260px">Your weekly limit (hours)<input type="number" id="hlim" min="10" max="168" step="1" inputmode="numeric"></label></div>
+    <p class="hint">Counted from the <b>Duty / on-call</b> events in your calendar. Overnight duty counts until its end time.</p></div>
+</section>
+
+<style>
+.pipe{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:8px 0 4px}
+.pipe i{height:6px;border-radius:3px;background:var(--line)}.pipe i.on{background:var(--pri)}
+.rp{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;color:var(--ink)}
+.rp b{font:600 18px/1.25 "IBM Plex Sans Condensed",sans-serif;display:block}
+.rp small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.rp .nx{font-size:14px;margin-top:6px;color:var(--ink)}.rp .nx.od{color:var(--acc)}
+.rlog{border-top:1px solid var(--line);padding:8px 0;font-size:14px}.rlog small{color:var(--mut);display:block}
+</style>
+<section class="view" id="v-research" hidden>
+  <div class="ebar"><a class="ghost btn" href="#more">← More</a><span class="st"></span><button class="pri" data-act="add-res">+ New project</button></div>
+  <div class="chips" id="rfil"></div>
+  <div id="rlist"></div>
 </section>
 </main>
 
@@ -422,7 +435,7 @@ h2.hc::before{content:"";flex:none;width:6px;height:22px;border-radius:3px;backg
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:60;max-width:92vw;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.show{opacity:1}
 </style>
-<div id="sheet" hidden><div class="sbox" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="shead"><h3 id="stitle"></h3><button class="ghost" data-act="close-sheet" aria-label="Close">✕</button></div><div id="sbody"></div></div></div>
+<div id="sheet" hidden><div class="sbox" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="shead"><h3 id="stitle"></h3><button class="ghost" data-act="close-sheet" aria-label="Close">×</button></div><div id="sbody"></div></div></div>
 <div id="toast" role="status"></div>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
